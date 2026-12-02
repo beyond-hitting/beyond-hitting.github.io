@@ -165,15 +165,16 @@ figure, p, h1, h2, h3, h4 { margin: 0; }
   text-shadow: 0 2px 14px rgba(0, 0, 0, .4);
 }
 .hero-authors {
-  max-width: 1040px;
+  max-width: 100%;
   margin: 30px auto 0;
   color: rgba(255, 255, 255, .94);
   text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
 }
 .hero-authors .authors {
-  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  font-size: clamp(.95rem, 1.48vw, 1.42rem);
   font-weight: 500;
   line-height: 1.65;
+  white-space: nowrap;
 }
 .hero-authors .authors span {
   display: inline-block;
@@ -445,7 +446,9 @@ figure, p, h1, h2, h3, h4 { margin: 0; }
   font-size: 17px;
   line-height: 1.9;
   color: #384657;
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 .abstract-copy p + p {
   margin-top: 1.15em;
@@ -507,6 +510,9 @@ figure, p, h1, h2, h3, h4 { margin: 0; }
   font-size: 16px;
   line-height: 1.78;
   color: var(--muted);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 .caption-item p strong {
   color: var(--ink);
@@ -765,6 +771,7 @@ pre {
   .wrap { width: calc(100% - 48px); }
   .nav-links { gap: 15px; }
   .desktop-only { display: none; }
+  .hero-authors .authors { white-space: normal; }
   .feature-videos { padding: 36px 0 46px; }
   .summary-video-grid { grid-template-columns: 1fr; gap: 20px; }
   .comparison-pair { grid-template-columns: 1fr; gap: 16px; }
