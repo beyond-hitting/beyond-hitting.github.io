@@ -14,10 +14,5 @@ and then open `http://localhost:8000`.
 
 ## Replace placeholders
 
-- Replace anonymous author/affiliation
 - Replace arXiv / Code button URLs when available
 - Replace the BibTeX
-
-## Attribution
-
-This website is adapted based on the visual style and structure of the Nerfies project page https://nerfies.github.io/. Keep the Nerfies attribution in the footer when publishing.
