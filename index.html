@@ -3,179 +3,372 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Beyond Hitting: Learning Diverse Humanoid Badminton Skills with Targeted Return Control">
   <title>Beyond Hitting: Learning Diverse Humanoid Badminton Skills with Targeted Return Control</title>
-  <link rel="icon" type="image/jpeg" href="static/images/icon.jpg">
+  <meta name="description" content="Beyond Hitting: a learning framework for diverse humanoid badminton skill acquisition, task-conditioned stroke selection, and targeted return control.">
+  <meta name="keywords" content="robotics, humanoid, badminton, reinforcement learning, whole-body control, adversarial motion priors, targeted return">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Beyond Hitting: Learning Diverse Humanoid Badminton Skills with Targeted Return Control">
+  <meta property="og:description" content="Learning diverse whole-body humanoid badminton skills over a 4.4 m × 4.4 m workspace with task-conditioned stroke selection and targeted return control.">
+  <meta property="og:image" content="static/images/system_overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Beyond Hitting: Learning Diverse Humanoid Badminton Skills with Targeted Return Control">
+  <meta name="twitter:description" content="Diverse whole-body humanoid badminton skills with targeted return control.">
+  <meta name="twitter:image" content="static/images/system_overview.png">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,700|Noto+Sans:400,600,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
-  <header class="hero" id="video" aria-labelledby="project-title">
-    <!-- Add your teaser at static/videos/hero.mp4. The background remains visible until it loads. -->
-    <video class="hero-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
-      <source src="static/videos/rally.mp4" type="video/mp4">
-    </video>
-    <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="hero-content container center">
-      <h1 id="project-title">Beyond Hitting</h1>
-      <h2>Learning Diverse Humanoid Badminton Skills<br class="desktop-only"> with Targeted Return Control</h2>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-      <div class="hero-authors">
-        <div class="authors">Anonymous authors</div>
-        <div class="affiliations">Anonymous affiliations</div>
-        
-        <!-- <div class="authors">Chenhao Liu*, Ningyuan Tian*, Yibo Wang, Hongyi Chen, Kairan Yao, Xiaoyu Ren</div> -->
-        <!-- <div class="authors">* Equal contribution</div> -->
-        <!-- <div class="affiliations">
-          <a href="https://www.phybot.tech/en/home" target="_blank" rel="noopener noreferrer">
-            Phybot Technology
-          </a>
-        </div> -->
+  <header class="site-nav" id="site-nav">
+    <nav class="wrap nav-inner" aria-label="Main navigation">
+      <a class="nav-brand" href="#top">Beyond Hitting</a>
+      <div class="nav-links">
+        <a href="#summary-video">Videos</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#bibtex">BibTeX</a>
       </div>
-
-      <div class="links">
-        <!-- <a class="button disabled" href="#" aria-disabled="true">Paper <span>Coming soon</span></a> -->
-        <a class="button disabled" href="#" aria-disabled="true">arXiv <span>Coming soon</span></a>
-        <!-- <a class="button" href="#video">Video</a> -->
-        <a class="button disabled" href="#" aria-disabled="true">Code <span>Coming soon</span></a>
-      </div>
-    </div>
-    <!-- <button class="hero-playback" type="button" aria-label="Pause background video" hidden>Pause video</button> -->
+    </nav>
   </header>
 
-  <main>
-    <section class="section" id="abstract">
-      <div class="container narrow">
-        <h3>Abstract</h3>
-        <p>
-          Humanoid badminton requires more than accurate interception of an incoming shuttle: the humanoid must execute diverse stroke skills from varying interception areas, 
-          reposition over a large workspace, and control where the return lands. To address these challenges, we present <strong>Beyond Hitting</strong>, a learning framework 
-          for diverse skill acquisition, task-conditioned stroke selection, and targeted return control. Three adversarial motion priors provide soft guidance for overhead, 
-          underhand forehand, and underhand backhand strokes, allowing a learned skill selector to choose the most useful stroke from the incoming shuttle state, desired return 
-          target, and robot state, replacing rigid hand-crafted skill boundaries. Return placement is incorporated directly into policy training through an annealed curriculum, 
-          with the desired landing region provided as an explicit command. The resulting framework learns diverse whole-body badminton skills over an interception workspace of 
-          up to 4.4 m by 4.4 m, while the commanded return target jointly guides stroke selection and whole-body return execution. On a real 24-DoF humanoid, the system 
-          demonstrates sustained human–robot badminton rallies exceeding 40 hits across several human partners, together with diverse strokes, agile footwork, and coordinated 
-          whole-body motion.
+  <section class="hero" id="top" aria-labelledby="project-title">
+    <video class="hero-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+      <source src="static/videos/rally_muted.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content wrap">
+      <h1 id="project-title">Beyond Hitting</h1>
+      <p class="hero-subtitle">Learning Diverse Humanoid Badminton Skills<br class="desktop-only"> with Targeted Return Control</p>
+
+      <div class="hero-authors">
+        <p class="authors">
+          <span>Chenhao Liu<sup>*&#8224;</sup>,</span>
+          <span>Ningyuan Tian<sup>*</sup>,</span>
+          <span>Yibo Wang,</span>
+          <span>Hongyi Chen,</span>
+          <span>Kairan Yao,</span>
+          <span>Xiaoyu Ren</span>
         </p>
+        <p class="author-notes">
+          <span><sup>*</sup> Equal contribution</span>
+          <span aria-hidden="true">&middot;</span>
+          <span><sup>&#8224;</sup> Corresponding author</span>
+        </p>
+        <div class="affiliation">
+          <a class="affiliation-link" href="https://www.phybot.tech/en/home" target="_blank" rel="noopener noreferrer">
+            <img class="phybot-logo" src="static/images/phybot_logo.png" alt="Phybot Logo">
+            <span>Phybot Technology Co., Ltd</span>
+          </a>
+        </div>
       </div>
-    </section>
 
-    <section class="section" id="summary-video" aria-labelledby="summary-video-title">
-      <div class="container wide">
-        <h3 id="summary-video-title">Summary Video</h3>
-        <!-- Place the summary video at static/videos/summary.mp4, or update the filename below. -->
-        <video class="summary-video" controls playsinline preload="metadata" aria-label="Beyond Hitting summary video">
-          <source src="static/videos/summary.mp4" type="video/mp4">
-          Your browser does not support embedded video.
-        </video>
+      <div class="actions">
+        <span class="action action-pending" aria-label="arXiv coming soon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6M9 16h6"/></svg>
+          arXiv (coming soon)
+        </span>
+        <span class="action action-pending" aria-label="Code coming soon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1 1.87 1.04 3.25.4.1-.73.39-1.23.71-1.51-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.7 10.7 0 0 1 12 5.63c.96 0 1.92.13 2.82.38 2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.64c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+          Code (coming soon)
+        </span>
       </div>
-    </section>
+    </div>
 
-    <section class="section alt" id="overview">
-      <div class="container wide">
-        <h3>System Overview</h3>
-        <!-- <div class="media-placeholder figure-placeholder">
-          <div>
-            <strong>System overview figure</strong>
-            <p>Place your figure at <code>static/images/system_overview_1.png</code>, then uncomment the image element.</p>
+    <a class="hero-scroll" href="#highlights" aria-label="Scroll to key results">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+    <button class="hero-playback" type="button" aria-label="Pause background video" hidden>Pause video</button>
+  </section>
+
+  <main id="main-content">
+    <section class="highlights-band" id="highlights" aria-label="Key experimental highlights">
+      <div class="wrap">
+        <div class="highlights">
+          <div class="highlight">
+            <strong>40<small>+</small></strong>
+            <span>Consecutive human–robot returns on real hardware</span>
           </div>
-        </div> -->
-        <img class="overview-image" src="static/images/system_overview.png" alt="Beyond Hitting system overview">
-        <div class="caption">
-          <strong>(a) Diverse badminton skill learning.</strong> Three motion-prior datasets provide style guidance for overhead, underhand-forehand, and underhand-backhand strokes through independent AMP discriminators, while PPO trains a unified whole-body controller over overlapping interception regions.
-          <strong>(b) Targeted return control.</strong> A desired landing region is provided as a return command, while the hitting reward is annealed in this training stage and the return reward is strengthened to learn controllable shuttle placement.
-          <strong>(c) Training pipeline.</strong> The whole-body policy is first trained with an annealed curriculum and position-conditioned skill usage; rollout data are then used to train the task-conditioned skill selector, which predicts the most suitable skill for each incoming shuttle.
-          <strong>(d) Deployment.</strong> The trained system is deployed on the real humanoid using motion-capture sensing and evaluated in both real-world and simulation badminton scenarios.
+          <div class="highlight">
+            <strong>4.4 <small>&times;</small> 4.4 <small>m</small></strong>
+            <span>Whole-body interception workspace</span>
+          </div>
+          <div class="highlight">
+            <strong>3 <small>Skills</small></strong>
+            <span>Overhead, forehand &amp; backhand with targeted return</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="results">
-      <div class="container wide">
-        <h3>Results</h3>
-        <section class="results-group" id="results-simulation" aria-labelledby="results-simulation-title">
-          <h4 class="results-group-title" id="results-simulation-title">Simulation rallies</h4>
-          <p class="section-lead">Robot-robot rally using the same policy.</p>
-          <div class="results-grid">
-            <article class="result-card">
-              <video class="result-video" autoplay muted loop playsinline controls>
-                <source src="static/videos/fixed_target_web.mp4" type="video/mp4">
+    <section class="feature-videos" id="summary-video" aria-labelledby="summary-video-heading">
+      <div class="wrap">
+        <h2 class="video-label" id="summary-video-heading">Summary Videos</h2>
+        <div class="summary-video-grid">
+          <figure class="summary-card">
+            <div class="video-frame">
+              <video class="summary-video" controls playsinline preload="metadata" poster="static/images/summary_short_poster.jpg" aria-label="Beyond Hitting short summary video">
+                <source src="static/videos/summary_short.mp4" type="video/mp4">
+                Your browser does not support embedded video.
               </video>
-              <h5>Fixed return target with skill selector.</h5>
-            </article>
-            <article class="result-card">
-              <video class="result-video" autoplay muted loop playsinline controls>
-                <source src="static/videos/fixed_target_wo_selector_web.mp4" type="video/mp4">
+            </div>
+            <figcaption>
+              <span class="summary-badge">Short Video</span>
+              <span class="summary-meta">20 s highlight</span>
+            </figcaption>
+          </figure>
+          <figure class="summary-card">
+            <div class="video-frame">
+              <video class="summary-video" controls playsinline preload="metadata" aria-label="Beyond Hitting long summary video">
+                <source src="static/videos/summary.mp4" type="video/mp4">
+                Your browser does not support embedded video.
               </video>
-              <h5>Fixed return target without skill selector.</h5>
-            </article>
-          </div>
-          <div class="results-grid">
-            <article class="result-card">
-              <video class="result-video" autoplay muted loop playsinline controls>
-                <source src="static/videos/iterative_target_web.mp4" type="video/mp4">
-              </video>
-              <h5>Alternate return target with skill selector.</h5>
-            </article>
-            <article class="result-card">
-              <video class="result-video" autoplay muted loop playsinline controls>
-                <source src="static/videos/iterative_target_wo_selector_web.mp4" type="video/mp4">
-              </video>
-              <h5>Alternate return target without skill selector.</h5>
-            </article>
-          </div>
-        </section>
-
-        <section class="results-group" id="results-real-world" aria-labelledby="results-real-world-title">
-          <h4 class="results-group-title" id="results-real-world-title">Real-world rallies</h4>
-          <p class="section-lead">Human–robot rally targeted to the center region.</p>
-          <div class="results-grid results-grid-real-world">
-            <article class="result-card result-card-portrait">
-              <!-- Add the first portrait clip at this path, or update the filename. -->
-              <video class="result-video portrait" autoplay muted loop playsinline controls preload="metadata" aria-label="Sustained rally">
-                <source src="static/videos/player1.mp4" type="video/mp4">
-              </video>
-              <h5>Rally with Player 1.</h5>
-            </article>
-            <article class="result-card result-card-portrait">
-              <!-- Add the second portrait clip at this path, or update the filename. -->
-              <video class="result-video portrait" autoplay muted loop playsinline controls preload="metadata" aria-label="Agile footwork">
-                <source src="static/videos/player2.mp4" type="video/mp4">
-              </video>
-              <h5>Rally with Player 2.</h5>
-            </article>
-            <article class="result-card result-card-landscape">
-              <video class="result-video" autoplay muted loop playsinline controls preload="metadata" aria-label="Human–robot rally">
-                <source src="static/videos/player3.mp4" type="video/mp4">
-              </video>
-              <h5>Rally with Player 3.</h5>
-            </article>
-          </div>
-        </section>
+            </div>
+            <figcaption>
+              <span class="summary-badge">Long Video</span>
+              <span class="summary-meta">3 min full overview</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="section alt" id="bibtex">
-      <div class="container narrow">
-        <h3>BibTeX</h3>
-        <pre><code>@article{beyondhitting2026,
+    <section class="section section-soft" id="abstract" aria-labelledby="abstract-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-index" aria-hidden="true">/ 01</span>
+          <h2 id="abstract-heading">Abstract</h2>
+        </div>
+        <div class="abstract-copy">
+          <p>
+            Humanoid badminton requires more than accurate interception of an incoming shuttle: the humanoid must execute diverse stroke skills from varying interception areas,
+            reposition over a large workspace, and control where the return lands. To address these challenges, we present <strong>Beyond Hitting</strong>, a learning framework
+            for <strong>diverse skill acquisition, task-conditioned stroke selection, and targeted return control</strong>.
+          </p>
+          <p>
+            Three adversarial motion priors provide soft guidance for overhead, underhand forehand, and underhand backhand strokes, allowing a learned skill selector to choose
+            the most useful stroke from the incoming shuttle state, desired return target, and robot state, replacing rigid hand-crafted skill boundaries. Return placement is
+            incorporated directly into policy training through an annealed curriculum, with the desired landing region provided as an explicit command.
+          </p>
+          <p>
+            The resulting framework learns diverse whole-body badminton skills over an interception workspace of up to 4.4 m by 4.4 m, while the commanded return target jointly
+            guides stroke selection and whole-body return execution. On a real 24-DoF humanoid, the system demonstrates sustained human–robot badminton rallies exceeding 40 hits
+            across several human partners, together with diverse strokes, agile footwork, and coordinated whole-body motion.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-index" aria-hidden="true">/ 02</span>
+          <h2 id="method-heading">Method</h2>
+        </div>
+        <figure class="method-figure">
+          <img src="static/images/system_overview.png" alt="Beyond Hitting system overview" loading="lazy" decoding="async">
+        </figure>
+        <div class="caption-grid">
+          <div class="caption-item">
+            <span class="caption-tag">Diverse Skill Acquisition</span>
+            <p>Three motion-prior datasets provide style guidance for <strong>overhead</strong>, <strong>underhand-forehand</strong>, and <strong>underhand-backhand</strong> strokes through independent AMP discriminators, while PPO trains a unified whole-body controller over overlapping interception regions.</p>
+          </div>
+          <div class="caption-item">
+            <span class="caption-tag">Targeted Return Control</span>
+            <p>A desired landing region is provided as a return command, while the <strong>hitting reward</strong> is <strong>annealed</strong> in this training stage and the <strong>return reward</strong> is <strong>strengthened</strong> to learn controllable shuttle placement.</p>
+          </div>
+          <div class="caption-item">
+            <span class="caption-tag">Task-Conditioned Stroke Selection</span>
+            <p>The whole-body policy is first trained with an annealed curriculum and position-conditioned skill usage; rollout data are then used to train the <strong>task-conditioned skill selector</strong>, which predicts the most suitable skill for each incoming shuttle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="results" aria-labelledby="results-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-index" aria-hidden="true">/ 03</span>
+          <h2 id="results-heading">Results</h2>
+        </div>
+
+        <div class="result-group" id="results-simulation">
+          <div class="group-header">
+            <h3 class="group-title">Simulation Rallies</h3>
+            <p class="group-lead">Robot–robot rally using the same policy.</p>
+          </div>
+
+          <div class="comparison-stack">
+            <div class="comparison-row">
+              <div class="comparison-row-header">
+                <span class="comparison-scenario">Fixed Return Target</span>
+              </div>
+              <div class="comparison-pair">
+                <figure class="video-card video-card-ours">
+                  <div class="video-frame">
+                    <video class="result-video" autoplay muted loop playsinline controls preload="metadata">
+                      <source src="static/videos/fixed_target_web.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <figcaption class="comparison-caption">
+                    <span class="pill pill-ours">w/ Skill Selector</span>
+                  </figcaption>
+                </figure>
+                <figure class="video-card video-card-baseline">
+                  <div class="video-frame">
+                    <video class="result-video" autoplay muted loop playsinline controls preload="metadata">
+                      <source src="static/videos/fixed_target_wo_selector_web.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <figcaption class="comparison-caption">
+                    <span class="pill pill-baseline">w/o Skill Selector</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="comparison-row">
+              <div class="comparison-row-header">
+                <span class="comparison-scenario">Alternate Return Target</span>
+              </div>
+              <div class="comparison-pair">
+                <figure class="video-card video-card-ours">
+                  <div class="video-frame">
+                    <video class="result-video" autoplay muted loop playsinline controls preload="metadata">
+                      <source src="static/videos/iterative_target_web.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <figcaption class="comparison-caption">
+                    <span class="pill pill-ours">w/ Skill Selector</span>
+                  </figcaption>
+                </figure>
+                <figure class="video-card video-card-baseline">
+                  <div class="video-frame">
+                    <video class="result-video" autoplay muted loop playsinline controls preload="metadata">
+                      <source src="static/videos/iterative_target_wo_selector_web.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <figcaption class="comparison-caption">
+                    <span class="pill pill-baseline">w/o Skill Selector</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-group" id="results-skills">
+          <div class="group-header">
+            <h3 class="group-title">Real-World Diverse Skills</h3>
+            <p class="group-lead">0.6&times; slow-motion excerpts of the three stroke skills on hardware.</p>
+          </div>
+          <div class="skills-video-grid">
+            <figure class="video-card">
+              <div class="video-frame">
+                <video class="result-video skill-video" autoplay muted loop playsinline controls preload="metadata" aria-label="Overhead stroke skill">
+                  <source src="static/videos/skill_overhead.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="skill-caption">
+                <span>Overhead</span>
+                <small>Above the head</small>
+              </figcaption>
+            </figure>
+            <figure class="video-card">
+              <div class="video-frame">
+                <video class="result-video skill-video" autoplay muted loop playsinline controls preload="metadata" aria-label="Underhand forehand stroke skill">
+                  <source src="static/videos/skill_forehand.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="skill-caption">
+                <span>Underhand Forehand</span>
+                <small>Racket-side return</small>
+              </figcaption>
+            </figure>
+            <figure class="video-card">
+              <div class="video-frame">
+                <video class="result-video skill-video" autoplay muted loop playsinline controls preload="metadata" aria-label="Underhand backhand stroke skill">
+                  <source src="static/videos/skill_backhand.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="skill-caption">
+                <span>Underhand Backhand</span>
+                <small>Across-body return</small>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="result-group" id="results-real-world">
+          <div class="group-header">
+            <h3 class="group-title">Real-World Rallies</h3>
+            <p class="group-lead">Human–robot rally targeted to the center region.</p>
+          </div>
+          <div class="video-grid video-grid-real-world">
+            <figure class="video-card video-card-portrait">
+              <div class="video-frame">
+                <video class="result-video portrait" autoplay muted loop playsinline controls preload="metadata" aria-label="Rally with Player 1">
+                  <source src="static/videos/player1.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>Rally with Player 1.</figcaption>
+            </figure>
+            <figure class="video-card video-card-portrait">
+              <div class="video-frame">
+                <video class="result-video portrait" autoplay muted loop playsinline controls preload="metadata" aria-label="Rally with Player 2">
+                  <source src="static/videos/player2.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>Rally with Player 2.</figcaption>
+            </figure>
+            <figure class="video-card video-card-landscape">
+              <div class="video-frame">
+                <video class="result-video" autoplay muted loop playsinline controls preload="metadata" aria-label="Rally with Player 3">
+                  <source src="static/videos/player3.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption>Rally with Player 3.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bibtex" aria-labelledby="bibtex-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-index" aria-hidden="true">/ 04</span>
+          <h2 id="bibtex-heading">BibTeX</h2>
+        </div>
+        <div class="bib-card">
+          <div class="bib-toolbar">
+            <span>BibTeX citation</span>
+            <button class="copy-button" id="copy-bibtex" type="button">Copy BibTeX</button>
+          </div>
+          <pre><code id="citation">@article{liu2026beyondhitting,
   title   = {Beyond Hitting: Learning Diverse Humanoid Badminton Skills with Targeted Return Control},
-  author  = {Anonymous Authors},
+  author  = {Liu, Chenhao and Tian, Ningyuan and Wang, Yibo and Chen, Hongyi and Yao, Kairan and Ren, Xiaoyu},
   journal = {Preprint},
   year    = {2026}
 }</code></pre>
-        <!-- <p class="note">Replace the placeholder citation after the paper metadata is finalized.</p> -->
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container narrow center">
-      <p>This project page is adapted from <a href="https://nerfies.github.io/">Nerfies</a>, <a href="https://umi-on-legs.github.io">UMI on Legs</a>, and <a href="https://beyondmimic.github.io">BeyondMimic</a>.</p>
-      <p class="muted">Beyond Hitting · 2026</p>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-meta">
+        <span class="footer-brand">Beyond Hitting</span>
+        <span aria-hidden="true">&middot;</span>
+        <a class="footer-org" href="https://www.phybot.tech/en/home" target="_blank" rel="noopener noreferrer">Phybot Technology Co., Ltd</a>
+      </div>
+      <a class="footer-top" href="#top">Back to top &#8593;</a>
     </div>
   </footer>
 
